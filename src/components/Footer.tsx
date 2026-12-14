@@ -12,18 +12,21 @@ export default function Footer() {
               <Logo />
               <span><b>{business.name}</b><small>{business.tagline}</small></span>
             </a>
-            <p style={{ marginTop: 20 }}>Dry stone walling, paving, re-pointing and garden landscaping. Free, no-obligation quotes.</p>
+            <p style={{ marginTop: 20 }}>
+              Tom and Fin, stonework and landscaping in {business.area}. Free, no-obligation quotes.
+            </p>
           </div>
           <div>
             <h4 className="label">Services</h4>
-            <ul>{services.map((s) => <li key={s.id}><a href="#services">{s.title}</a></li>)}</ul>
+            <ul className="two">{services.map((s) => <li key={s.id}><a href="#services">{s.title}</a></li>)}</ul>
           </div>
           <div>
             <h4 className="label">Contact</h4>
             <ul>
-              <li><a href={`tel:${business.phone.dial}`}>{business.phone.display}</a></li>
-              <li><a href={`mailto:${business.email}`}>{business.email}</a></li>
-              <li>{business.hours}</li>
+              <li><a href={`tel:${business.phone.dial}`}>{business.phone.display}</a> ({business.phone.contact})</li>
+              {business.email && <li><a href={`mailto:${business.email}`}>{business.email}</a></li>}
+              {business.facebook && <li><a href={business.facebook} target="_blank" rel="noreferrer">Facebook</a></li>}
+              <li>{business.area}</li>
             </ul>
           </div>
         </div>

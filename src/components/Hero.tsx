@@ -1,3 +1,4 @@
+import { business } from '../business';
 import HeroScene from './HeroScene';
 
 export default function Hero() {
@@ -5,15 +6,15 @@ export default function Hero() {
     <section className="scene hero">
       <HeroScene />
       <div className="inner">
-        <span className="label">New in town · now taking bookings</span>
-        <h1 className="display">Stone walls, patios and gardens, built properly</h1>
+        <span className="label">Stonework &amp; landscaping · {business.area}</span>
+        <h1 className="display">Quality stonework and landscaping, whatever the size of the job</h1>
         <p className="subhead">
-          A new local stoneworks and landscaping team. Dry stone walling, paving, re-pointing and garden makeovers,
-          done with care and finished cleanly.
+          We're Tom and Fin, two local lads with over 9 years of combined experience. Stone walls, patios, driveways,
+          fencing and more, done properly at reasonable prices.
         </p>
         <div className="cta">
-          <a className="btn primary" href="#contact">Request a free quote</a>
-          <a className="btn secondary" href="#services">Our services</a>
+          <a className="btn primary" href="#contact">Get a free quote</a>
+          <a className="btn secondary" href={`tel:${business.phone.dial}`}>Ring {business.phone.contact} · {business.phone.display}</a>
         </div>
       </div>
     </section>

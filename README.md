@@ -1,6 +1,6 @@
-# To The Point Stoneworks & Landscaping
+# To The Point Stonework & Landscaping
 
-The website for a new local stoneworks and landscaping business, built with React, TypeScript and Vite.
+The website for Tom and Fin's stonework and landscaping business in North Wales, built with React, TypeScript and Vite.
 
 ## Running it
 
@@ -17,13 +17,13 @@ npm run preview    # serve the built site
 
 | What | File |
 | --- | --- |
-| Business name, phone, email, hours | `src/business.ts` (set `detailsAreReal: true` once they're real) |
-| Services, process steps, values, FAQs | `src/content.ts` |
+| Business name, area, phone, email, Facebook link | `src/business.ts` |
+| Services, team, figures, process steps, FAQs | `src/content.ts` |
 | Colours, fonts, spacing | `src/styles.css`: tokens at the top map to `DESIGN.md` |
 | Hero and contact illustration | `src/components/HeroScene.tsx` |
 | Quote form | `src/components/Contact.tsx` |
 
-The quote form has no server yet: it opens the visitor's email app with their details filled in. To get submissions straight to your inbox, point the form at a form service such as Formspree or Netlify Forms.
+The quote form has no server: it opens the visitor's messages app with a text to Tom, ready to send. Add an `email` in `src/business.ts` and it sends by email instead. To receive submissions without the visitor's own app, connect a form service such as Formspree.
 
 ## Design
 

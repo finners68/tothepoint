@@ -1,23 +1,23 @@
 // Everything a customer sees about the business lives here.
-// Replace the sample contact details before going live.
 
 export interface Business {
   name: string;
   tagline: string;
-  phone: { display: string; dial: string };
-  email: string;
-  hours: string;
-  /** Set to true once the details above are real; hides the "sample details" note. */
-  detailsAreReal: boolean;
+  area: string;
+  phone: { display: string; dial: string; contact: string };
+  /** Optional: when set, the quote form sends by email; otherwise it prepares a text message to the phone above. */
+  email?: string;
+  /** Optional: full link to the Facebook page, e.g. https://www.facebook.com/... */
+  facebook?: string;
 }
 
 export const business: Business = {
   name: 'To The Point',
-  tagline: 'Stoneworks & Landscaping',
-  phone: { display: '(555) 014-2280', dial: '+15550142280' },
-  email: 'hello@tothepointstoneworks.com',
-  hours: 'Mon–Sat, 7am–6pm',
-  detailsAreReal: false,
+  tagline: 'Stonework & Landscaping',
+  area: 'North Wales',
+  phone: { display: '07899 153487', dial: '+447899153487', contact: 'Tom' },
+  email: 'tothepointstonework@gmail.com',
+  facebook: undefined,
 };
 
 export const fullName = `${business.name} ${business.tagline}`;

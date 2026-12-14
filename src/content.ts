@@ -1,4 +1,6 @@
-export type ServiceId = 'walling' | 'patios' | 'pointing' | 'landscaping' | 'steps' | 'planting';
+export type ServiceId =
+  | 'walls' | 'cockhen' | 'pillars' | 'rendering'
+  | 'patios' | 'blockpaving' | 'driveways' | 'firepits' | 'fencing' | 'landscaping';
 
 export interface Service {
   id: ServiceId;
@@ -6,43 +8,85 @@ export interface Service {
   text: string;
 }
 
-export const services: Service[] = [
-  { id: 'walling', title: 'Dry stone walling', text: 'New walls built and old ones rebuilt the traditional way, without mortar.' },
-  { id: 'patios', title: 'Patios and paving', text: 'Natural stone and slab patios laid level on a proper base, with good drainage.' },
-  { id: 'pointing', title: 'Re-pointing and repairs', text: 'Crumbling mortar raked out and renewed to keep walls and chimneys weather-tight.' },
-  { id: 'landscaping', title: 'Garden landscaping', text: 'Full garden makeovers: levels, borders, lawns and features planned around how you use it.' },
-  { id: 'steps', title: 'Steps, paths and edging', text: 'Stone steps, garden paths and crisp edging that tie the whole space together.' },
-  { id: 'planting', title: 'Planting and turfing', text: 'New turf, bed preparation and planting to finish off the hard landscaping.' },
+export interface ServiceGroup {
+  title: string;
+  intro: string;
+  items: Service[];
+}
+
+export const serviceGroups: ServiceGroup[] = [
+  {
+    title: 'Stonework',
+    intro: 'Traditional stonework, built and repaired by hand.',
+    items: [
+      { id: 'walls', title: 'Stone wall builds and repairs', text: 'New stone walls built from scratch, and fallen or bulging sections taken down and rebuilt properly.' },
+      { id: 'cockhen', title: 'Cock and hen wall repairs', text: 'Loose or missing cock and hen copings, the upright stones along the top of a wall, reset and made secure.' },
+      { id: 'pillars', title: 'Pillars', text: 'Stone pillars for gateways and entrances, built solid, square and plumb.' },
+      { id: 'rendering', title: 'Rendering', text: 'Rendering to protect walls and outbuildings and give them a clean, even finish.' },
+    ],
+  },
+  {
+    title: 'Landscaping',
+    intro: 'Hard landscaping and the jobs that pull an outdoor space together.',
+    items: [
+      { id: 'patios', title: 'Patios', text: 'Patios laid level on a proper base, with the right fall so water runs away.' },
+      { id: 'blockpaving', title: 'Block paving', text: 'Block paved paths, patios and parking areas with neat, straight edges.' },
+      { id: 'driveways', title: 'Driveways', text: 'New driveways and driveway repairs, built on a solid sub-base to last.' },
+      { id: 'firepits', title: 'Fire pits and outdoor seating', text: 'Fire pits and seating areas, so you can enjoy the garden well into the evening.' },
+      { id: 'fencing', title: 'Fencing builds and repairs', text: 'New fences put up, and damaged posts and panels repaired or replaced.' },
+      { id: 'landscaping', title: 'General landscaping', text: 'Clearing, levelling and tidying, and the other jobs that make a garden work.' },
+    ],
+  },
 ];
+
+export const services: Service[] = serviceGroups.flatMap((g) => g.items);
 
 export const promises: string[] = [
   'Free, no-obligation quotes',
-  'Clear written prices',
-  'Site left clean and tidy',
-  'Big or small jobs welcome',
+  'Quality workmanship',
+  'Reasonable prices',
+  'No job too big or small',
 ];
 
 export const steps: { title: string; text: string }[] = [
-  { title: 'Get in touch', text: "Call, email or fill in the form with a rough idea of what you'd like. Photos help." },
-  { title: 'Free site visit', text: 'We come and look, measure up, talk through stone choices and listen to what you want.' },
-  { title: 'Written quote', text: 'A clear, itemised price and a start date. No pressure and no obligation.' },
-  { title: 'Build and tidy', text: 'We do the work, keep you updated and leave the site swept and clean.' },
+  { title: 'Get in touch', text: "Give Tom a ring, send us a message or fill in the form. A rough idea of the job is plenty." },
+  { title: 'We come and look', text: "We'll visit, have a look at the job and talk through what you're after." },
+  { title: 'Free quote', text: 'You get a clear price for the work, with no obligation to go ahead.' },
+  { title: 'We get it done', text: 'We do the job properly, at a fair price, and keep you in the loop.' },
 ];
 
-export const values: { title: string; text: string }[] = [
-  { title: 'Honest advice', text: "If a repair will do instead of a rebuild, we'll tell you." },
-  { title: 'Turn up when we say', text: 'We confirm dates in advance and keep you posted if weather gets in the way.' },
-  { title: 'Local stone, where we can', text: 'Materials chosen to suit your home and the area around it.' },
-  { title: 'One point of contact', text: "You'll speak to the person doing the work, start to finish." },
+export interface Person {
+  name: string;
+  role: string;
+  text: string;
+}
+
+export const team: Person[] = [
+  {
+    name: 'Tom',
+    role: 'Stonework specialist',
+    text: "Tom has spent the last 6 years working under a master stonemason. When you ring, you'll be speaking to Tom.",
+  },
+  {
+    name: 'Fin',
+    role: 'Stonework and landscaping',
+    text: 'Fin grew up working on the family farm for 10 years, and has spent the last 3 on a wide range of stonework and landscaping jobs.',
+  },
+];
+
+export const stats: { value: string; label: string }[] = [
+  { value: '9+', label: 'years of combined experience' },
+  { value: '6', label: 'years under a master stonemason' },
+  { value: '2', label: 'local lads, based in North Wales' },
 ];
 
 export const faqs: { q: string; a: string }[] = [
-  { q: 'How much does a dry stone wall or patio cost?', a: "It depends on the size, the stone you choose and how easy the site is to get to. Rather than guess, we'll visit for free and give you a written, itemised price." },
-  { q: 'Do you take on small jobs?', a: 'Yes. A few metres of re-pointing, a single step or a short stretch of fallen wall are all welcome. Small jobs are often how good working relationships start.' },
-  { q: 'Do I need to be home while you work?', a: "Not usually. As long as we can get to the garden and have access to an outside tap, we can get on. We'll agree the details before we start." },
-  { q: 'What happens if it rains?', a: "Light rain rarely stops us. For heavy rain or frost we'll pause any mortar or pointing work so it cures properly, and let you know straight away if dates need to move." },
-  { q: 'Who supplies the stone and materials?', a: "We can source everything for you, ideally matching stone already on your property or common to the area. If you have reclaimed stone you'd like to reuse, we're happy to work with it." },
-  { q: 'Do you clear away the waste?', a: 'Yes. Soil, rubble and offcuts are taken away and the area is swept clean when we finish.' },
+  { q: 'How much will my job cost?', a: "Every job is different, so the best way to find out is to let us come and have a look. We'll give you a free, no-obligation quote." },
+  { q: 'Do you take on small jobs?', a: "Yes. However big or small the job is, we're happy to help, from a short stretch of wall to a full patio or driveway." },
+  { q: "I've only got an idea. Can I still get in touch?", a: "Of course. Whether it's a job that needs doing, something you've been putting off for a while or just an idea you'd like to talk through, we'd be more than happy to come and have a look." },
+  { q: 'What is a cock and hen wall?', a: 'It\'s a traditional way of finishing the top of a stone wall, with upright coping stones set on edge, often alternating tall and short. Over time they can work loose or go missing, and we can reset or replace them.' },
+  { q: 'Where do you work?', a: "We're based in North Wales and work locally. Give Tom a ring and we'll let you know if we can get to you." },
+  { q: 'Who will I be speaking to?', a: "When you ring, you'll be speaking to Tom. As a small business, you deal directly with the two of us." },
 ];
 
 export const workTypes: string[] = [...services.map((s) => s.title), 'Something else'];
