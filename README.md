@@ -17,13 +17,13 @@ npm run preview    # serve the built site
 
 | What | File |
 | --- | --- |
-| Business name, area, phone, email, Facebook link | `src/business.ts` |
+| Business name, area, phone, email, Facebook link, form key | `src/business.ts` |
 | Services, team, figures, process steps, FAQs | `src/content.ts` |
 | Colours, fonts, spacing | `src/styles.css`: tokens at the top map to `DESIGN.md` |
 | Hero and contact illustration | `src/components/HeroScene.tsx` |
 | Quote form | `src/components/Contact.tsx` |
 
-The quote form has no server: it opens the visitor's messages app with a text to Tom, ready to send. Add an `email` in `src/business.ts` and it sends by email instead. To receive submissions without the visitor's own app, connect a form service such as Formspree.
+The quote form sends enquiries through [Web3Forms](https://web3forms.com), which emails them to tothepointstonework@gmail.com. The access key is in `src/business.ts` (`web3formsKey`); it's a public key, made to sit in website code. If sending fails, the form shows the enquiry with buttons to email or copy it, and the phone number. Test it once the site is live by sending yourself an enquiry.
 
 ## Design
 

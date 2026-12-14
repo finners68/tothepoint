@@ -9,6 +9,11 @@ export interface Business {
   email?: string;
   /** Optional: full link to the Facebook page, e.g. https://www.facebook.com/... */
   facebook?: string;
+  /**
+   * Web3Forms access key: enquiries from the form are emailed to the address this key was created for.
+   * It's a public key, made to sit in website code. Without one, the form falls back to opening the visitor's email app.
+   */
+  web3formsKey?: string;
 }
 
 export const business: Business = {
@@ -18,6 +23,7 @@ export const business: Business = {
   phone: { display: '07899 153487', dial: '+447899153487', contact: 'Tom' },
   email: 'tothepointstonework@gmail.com',
   facebook: undefined,
+  web3formsKey: '4aabf863-df8d-4b6e-8283-d1e4407fff88',
 };
 
 export const fullName = `${business.name} ${business.tagline}`;

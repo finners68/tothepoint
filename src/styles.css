@@ -143,10 +143,10 @@ details p { padding-bottom: var(--s-sm); }
 .ways a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .note { font-size: 14px; line-height: 20px; color: #ffffffb3 !important; margin-top: var(--s-md); }
 
-form { background: var(--surface); color: var(--ink); border-radius: var(--r-md); padding: clamp(20px, 3vw, var(--s-md)); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-sm); }
-form h3 { grid-column: 1 / -1; margin: 0; }
-form .full { grid-column: 1 / -1; }
-@media (max-width: 520px) { form { grid-template-columns: minmax(0, 1fr); } }
+.form { background: var(--surface); color: var(--ink); border-radius: var(--r-md); padding: clamp(20px, 3vw, var(--s-md)); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-sm); }
+.form h3 { grid-column: 1 / -1; margin: 0; }
+.form .full { grid-column: 1 / -1; }
+@media (max-width: 520px) { .form { grid-template-columns: minmax(0, 1fr); } }
 label { display: grid; gap: var(--s-xs); font: 400 14px / 18px var(--sans); letter-spacing: .02em; }
 input, select, textarea {
   font: 300 16px / 24px var(--sans); color: var(--ink); background: var(--surface);
@@ -209,3 +209,10 @@ footer .two { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(
 .hero h1 { margin-bottom: var(--s-md); }
 .hero .label { border-color: #ffffff59; }
 .contact::before { background: linear-gradient(180deg, #00000099, #000000b3); }
+
+/* Enquiry states */
+.form.sent { display: block; outline: none; }
+.form.sent a { color: var(--primary); }
+.btn:disabled { opacity: .7; cursor: progress; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.contact .form p { color: var(--ink); }
