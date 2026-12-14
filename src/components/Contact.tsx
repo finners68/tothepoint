@@ -1,6 +1,7 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { business } from '../business';
 import { workTypes } from '../content';
+import HeroScene from './HeroScene';
 
 interface QuoteForm {
   name: string;
@@ -74,22 +75,25 @@ export default function Contact() {
   };
 
   return (
-    <section className="band contact" id="contact">
-      <div className="wrap">
+    <section className="band scene contact" id="contact">
+      <HeroScene />
+      <div className="wrap split">
         <div>
+          <span className="label eyebrow" style={{ color: '#e4dfb0' }}>Get in touch</span>
           <h2>Get your free quote</h2>
-          <p>Tell us a little about the job and we'll get back to you to arrange a visit.</p>
-          <div className="ways">
-            <a href={`tel:${business.phone.dial}`}><small>Call or text</small><b>{business.phone.display}</b></a>
-            <a href={`mailto:${business.email}`}><small>Email</small><b>{business.email}</b></a>
-            <div><small>Hours</small><b>{business.hours}</b></div>
-          </div>
+          <p className="body-lg">Tell us a little about the job and we'll get back to you to arrange a free site visit.</p>
+          <ul className="ways">
+            <li><small className="label">Call or text</small><a href={`tel:${business.phone.dial}`}>{business.phone.display}</a></li>
+            <li><small className="label">Email</small><a href={`mailto:${business.email}`}>{business.email}</a></li>
+            <li><small className="label">Hours</small><span>{business.hours}</span></li>
+          </ul>
           {!business.detailsAreReal && (
             <p className="note">Sample phone number, email and hours: replace them in src/business.ts before going live.</p>
           )}
         </div>
 
         <form onSubmit={submit} noValidate>
+          <h3>Tell us about your project</h3>
           <Field id="name" label="Your name" error={errors.name}>
             <input id="f-name" autoComplete="name" value={form.name} onChange={set('name')} aria-invalid={!!errors.name} />
           </Field>
@@ -111,7 +115,7 @@ export default function Contact() {
             <textarea id="f-message" value={form.message} onChange={set('message')}
               placeholder="Roughly how big, what's there now, and any ideas you have" />
           </Field>
-          <div className="full"><button className="btn main" type="submit">Request my free quote</button></div>
+          <div className="full"><button className="btn primary" type="submit">Request my free quote</button></div>
 
           {draft && (
             <div className="done" role="status">
@@ -121,8 +125,8 @@ export default function Contact() {
               </p>
               <pre>{draft.body}</pre>
               <div className="row">
-                <a className="btn main" href={draft.href}>Open in email</a>
-                <button className="btn ghost" type="button" onClick={copy}>
+                <a className="btn primary" href={draft.href}>Open in email</a>
+                <button className="link" type="button" onClick={copy}>
                   {copied === 'done' ? 'Copied' : copied === 'failed' ? 'Select the text above to copy' : 'Copy message'}
                 </button>
               </div>
