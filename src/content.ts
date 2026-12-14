@@ -20,7 +20,7 @@ export const serviceGroups: ServiceGroup[] = [
     intro: 'Traditional stonework, built and repaired by hand.',
     items: [
       { id: 'walls', title: 'Stone wall builds and repairs', text: 'New stone walls built from scratch, and fallen or bulging sections taken down and rebuilt properly.' },
-      { id: 'cockhen', title: 'Cock and hen wall repairs', text: 'Loose or missing cock and hen copings, the upright stones along the top of a wall, reset and made secure.' },
+      { id: 'cockhen', title: 'Cock and hen wall repairs', text: 'Loose or missing cock and hen copings, the upright stones along the top of a wall, reset and secured.' },
       { id: 'pillars', title: 'Pillars', text: 'Stone pillars for gateways and entrances, built solid, square and plumb.' },
       { id: 'rendering', title: 'Rendering', text: 'Rendering to protect walls and outbuildings and give them a clean, even finish.' },
     ],
@@ -44,15 +44,15 @@ export const services: Service[] = serviceGroups.flatMap((g) => g.items);
 export const promises: string[] = [
   'Free, no-obligation quotes',
   'Quality workmanship',
-  'Reasonable prices',
-  'No job too big or small',
+  'Fair, transparent pricing',
+  'Projects of every size',
 ];
 
 export const steps: { title: string; text: string }[] = [
-  { title: 'Get in touch', text: "Give Tom a ring, send us a message or fill in the form. A rough idea of the job is plenty." },
-  { title: 'We come and look', text: "We'll visit, have a look at the job and talk through what you're after." },
-  { title: 'Free quote', text: 'You get a clear price for the work, with no obligation to go ahead.' },
-  { title: 'We get it done', text: 'We do the job properly, at a fair price, and keep you in the loop.' },
+  { title: 'Enquiry', text: 'Call, email or use the enquiry form. A brief outline of the project is all we need to get started.' },
+  { title: 'Site visit', text: 'We visit at a time that suits you to assess the site and discuss your requirements.' },
+  { title: 'Quotation', text: 'You receive a clear, free quote for the work, with no obligation to proceed.' },
+  { title: 'Completion', text: 'We carry out the work to a high standard and keep you informed throughout.' },
 ];
 
 export interface Person {
@@ -65,28 +65,28 @@ export const team: Person[] = [
   {
     name: 'Tom',
     role: 'Stonework specialist',
-    text: "Tom has spent the last 6 years working under a master stonemason. When you ring, you'll be speaking to Tom.",
+    text: 'Tom trained and worked under a master stonemason for six years, and is the first point of contact for all enquiries.',
   },
   {
     name: 'Fin',
-    role: 'Stonework and landscaping',
-    text: 'Fin grew up working on the family farm for 10 years, and has spent the last 3 on a wide range of stonework and landscaping jobs.',
+    role: 'Stonework & landscaping',
+    text: 'Fin brings ten years of practical experience on a working family farm, and three years delivering a wide range of stonework and landscaping projects.',
   },
 ];
 
 export const stats: { value: string; label: string }[] = [
-  { value: '9+', label: 'years of combined experience' },
-  { value: '6', label: 'years under a master stonemason' },
-  { value: '2', label: 'local lads, based in North Wales' },
+  { value: '9+', label: "years' combined experience" },
+  { value: '6', label: 'years trained under a master stonemason' },
+  { value: '10', label: 'services, from stone walling to driveways' },
 ];
 
 export const faqs: { q: string; a: string }[] = [
-  { q: 'How much will my job cost?', a: "Every job is different, so the best way to find out is to let us come and have a look. We'll give you a free, no-obligation quote." },
-  { q: 'Do you take on small jobs?', a: "Yes. However big or small the job is, we're happy to help, from a short stretch of wall to a full patio or driveway." },
-  { q: "I've only got an idea. Can I still get in touch?", a: "Of course. Whether it's a job that needs doing, something you've been putting off for a while or just an idea you'd like to talk through, we'd be more than happy to come and have a look." },
+  { q: 'How much will my project cost?', a: 'Every project is different, depending on its size, materials and access. We visit the site and provide a free, no-obligation quote.' },
+  { q: 'Do you take on smaller projects?', a: 'Yes. We take on projects of every size, from a short section of wall repair to a complete patio or driveway.' },
+  { q: 'I have an idea but no firm plans. Can you help?', a: "Yes. We're happy to visit, talk through your ideas and discuss the options before you commit to anything." },
   { q: 'What is a cock and hen wall?', a: 'It\'s a traditional way of finishing the top of a stone wall, with upright coping stones set on edge, often alternating tall and short. Over time they can work loose or go missing, and we can reset or replace them.' },
-  { q: 'Where do you work?', a: "We're based in North Wales and work locally. Give Tom a ring and we'll let you know if we can get to you." },
-  { q: 'Who will I be speaking to?', a: "When you ring, you'll be speaking to Tom. As a small business, you deal directly with the two of us." },
+  { q: 'Which areas do you cover?', a: "We're based in North Wales and work across the local area. Get in touch to confirm we cover your location." },
+  { q: 'Who will I deal with?', a: 'Tom handles all enquiries, and you deal directly with the people carrying out the work, from first visit to completion.' },
 ];
 
 export const workTypes: string[] = [...services.map((s) => s.title), 'Something else'];

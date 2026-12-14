@@ -202,3 +202,10 @@ footer .base { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .hint { font-size: 14px; line-height: 20px; margin: 10px 0 0; }
 footer .two { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-sm); }
 @media (max-width: 420px) { footer .two { grid-template-columns: minmax(0, 1fr); } }
+
+/* Stone texture backgrounds: even, calm overlay; hero centred with balanced padding */
+.scene::before { background: linear-gradient(180deg, #0000008c 0%, #00000066 100%); }
+.hero { min-height: min(78vh, 720px); padding: var(--s-xl) max(5vw, 16px); }
+.hero h1 { margin-bottom: var(--s-md); }
+.hero .label { border-color: #ffffff59; }
+.contact::before { background: linear-gradient(180deg, #00000099, #000000b3); }

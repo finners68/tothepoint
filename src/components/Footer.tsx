@@ -13,7 +13,7 @@ export default function Footer() {
               <span><b>{business.name}</b><small>{business.tagline}</small></span>
             </a>
             <p style={{ marginTop: 20 }}>
-              Tom and Fin, stonework and landscaping in {business.area}. Free, no-obligation quotes.
+              Stonework and landscaping across {business.area}. Free, no-obligation quotes on all projects.
             </p>
           </div>
           <div>
@@ -23,7 +23,7 @@ export default function Footer() {
           <div>
             <h4 className="label">Contact</h4>
             <ul>
-              <li><a href={`tel:${business.phone.dial}`}>{business.phone.display}</a> ({business.phone.contact})</li>
+              <li><a href={`tel:${business.phone.dial}`}>{business.phone.display}</a></li>
               {business.email && <li><a href={`mailto:${business.email}`}>{business.email}</a></li>}
               {business.facebook && <li><a href={business.facebook} target="_blank" rel="noreferrer">Facebook</a></li>}
               <li>{business.area}</li>

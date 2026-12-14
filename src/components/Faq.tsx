@@ -7,7 +7,7 @@ export default function Faq() {
         <div className="head">
           <span className="label eyebrow">Questions</span>
           <h2>Common questions</h2>
-          <p className="body-lg">Can't see yours? Just ask, we're happy to help.</p>
+          <p className="body-lg">If your question isn't answered here, please get in touch.</p>
         </div>
         <div className="faq-list">
           {faqs.map((f, i) => (

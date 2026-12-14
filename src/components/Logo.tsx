@@ -1,10 +1,11 @@
-export default function Logo({ size = 40 }: { size?: number }) {
+export default function Logo({ size = 40, light = false }: { size?: number; light?: boolean }) {
+  const line = light ? '#ffffff' : '#8f8a44';
   return (
-    <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
-      <rect x="2" y="22" width="17" height="15" fill="#8f8a44" />
-      <rect x="21" y="22" width="17" height="15" fill="#aaa560" />
-      <rect x="10" y="5" width="20" height="15" fill="#c4bf82" />
-      <path d="M20 9l3.5 7h-7z" fill="#d0563f" />
+    <svg width={size} height={size} viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <rect x="1" y="1" width="38" height="38" stroke={line} strokeWidth="1.5" />
+      <path d="M7 31h26M7 25h26" stroke={line} strokeWidth="1.5" />
+      <path d="M15 31v-6M25 31v-6M20 25v-4" stroke={line} strokeWidth="1.5" />
+      <path d="M20 8l6 11H14z" fill="#d0563f" />
     </svg>
   );
 }

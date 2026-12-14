@@ -6,8 +6,8 @@ export default function Process() {
       <div className="wrap">
         <div className="head">
           <span className="label eyebrow">How it works</span>
-          <h2>A clear process, with no surprises</h2>
-          <p className="body-lg">You'll know what we're doing, what it costs and when we'll be there before a single stone moves.</p>
+          <h2>A clear, straightforward process</h2>
+          <p className="body-lg">You'll know the scope, the cost and the timing before any work begins.</p>
         </div>
         <ol className="steps">
           {steps.map((s) => (

@@ -8,13 +8,14 @@ export default function About() {
         <div className="split">
           <div>
             <span className="label eyebrow">About us</span>
-            <h2>Two local lads building something of our own</h2>
+            <h2>Experienced craftsmen, based in {business.area}</h2>
             <p className="body-lg">
-              We're Tom and Fin, based in {business.area}. After working together over the last year, we decided to
-              go our own way and start To The Point Stonework &amp; Landscaping.
+              To The Point Stonework &amp; Landscaping is run by Tom and Fin, who worked together for a year before
+              establishing the business. Between them they bring over nine years of hands-on experience in stonework
+              and landscaping.
             </p>
             <p className="body-lg">
-              We're young, hardworking and proud of what we do, and we want every job to be one we can point to.
+              Our aim is simple: workmanship you can rely on, at a fair price, on every project we take on.
             </p>
           </div>
           <ul className="people">
@@ -32,13 +33,6 @@ export default function About() {
             <li key={s.label}><b>{s.value}</b><span>{s.label}</span></li>
           ))}
         </ul>
-        <div className="refer">
-          <p className="body-lg">
-            At this stage, you're helping us as much as we're helping you. Any recommendations, referrals or support
-            would be massively appreciated.
-          </p>
-          <a className="btn primary" href="#contact">Talk to us about a job</a>
-        </div>
       </div>
     </section>
   );

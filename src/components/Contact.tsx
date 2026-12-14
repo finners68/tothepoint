@@ -1,7 +1,7 @@
 import { useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
 import { business } from '../business';
 import { workTypes } from '../content';
-import HeroScene from './HeroScene';
+import StoneTexture from './StoneTexture';
 
 interface QuoteForm {
   name: string;
@@ -31,7 +31,7 @@ function validate(f: QuoteForm): Errors {
  */
 export function composeMessage(f: QuoteForm): { body: string; href: string; via: 'email' | 'text' } {
   const body = [
-    `Hi ${business.phone.contact}, I'd like a quote please.`,
+    'Quote enquiry from the website',
     '',
     `Name: ${f.name}`,
     f.phone && `Phone: ${f.phone}`,
@@ -87,18 +87,18 @@ export default function Contact() {
 
   return (
     <section className="band scene contact" id="contact">
-      <HeroScene />
+      <StoneTexture />
       <div className="wrap split">
         <div>
           <span className="label eyebrow" style={{ color: '#e4dfb0' }}>Get in touch</span>
-          <h2>Get your free, no-obligation quote</h2>
+          <h2>Request a free, no-obligation quote</h2>
           <p className="body-lg">
-            Got a job that needs doing, something you've been putting off, or just an idea you'd like to discuss?
-            We'd be more than happy to come and have a look.
+            Tell us about your project and we'll arrange a convenient time to visit, discuss your requirements and
+            provide a quote.
           </p>
           <ul className="ways">
             <li>
-              <small className="label">Give us a ring (you'll be speaking to {business.phone.contact})</small>
+              <small className="label">Telephone</small>
               <a href={`tel:${business.phone.dial}`}>{business.phone.display}</a>
             </li>
             {business.email && (
@@ -112,7 +112,7 @@ export default function Contact() {
         </div>
 
         <form onSubmit={submit} noValidate>
-          <h3>Tell us about your job</h3>
+          <h3>Project enquiry</h3>
           <Field id="name" label="Your name" error={errors.name}>
             <input id="f-name" autoComplete="name" value={form.name} onChange={set('name')} aria-invalid={!!errors.name} />
           </Field>
@@ -132,14 +132,14 @@ export default function Contact() {
           </Field>
           <Field id="message" label="About the job" full>
             <textarea id="f-message" value={form.message} onChange={set('message')}
-              placeholder="Roughly how big, what's there now, and any ideas you have" />
+              placeholder="Approximate size, what's there now, and what you have in mind" />
           </Field>
           <div className="full">
-            <button className="btn primary" type="submit">{via === 'email' ? 'Email my enquiry' : `Text my enquiry to ${business.phone.contact}`}</button>
+            <button className="btn primary" type="submit">{via === 'email' ? 'Send enquiry' : 'Send enquiry by text'}</button>
             <p className="hint">
               {via === 'email'
                 ? 'This opens your email app with your details filled in, ready to send.'
-                : `This opens your messages app with your details filled in, ready to send to ${business.phone.contact}.`}
+                : `This opens your messages app with your details filled in, ready to send.`}
             </p>
           </div>
 
@@ -148,7 +148,7 @@ export default function Contact() {
               <p>
                 <b>Nearly there.</b> Your {draft.via === 'email' ? 'email' : 'messages'} app should open with this
                 ready to send. If it doesn't, copy it and send it to{' '}
-                {draft.via === 'email' ? business.email : `${business.phone.contact} on ${business.phone.display}`}.
+                {draft.via === 'email' ? business.email : business.phone.display}.
               </p>
               <pre>{draft.body}</pre>
               <div className="row">

@@ -7,9 +7,9 @@ export default function Services() {
       <div className="wrap">
         <div className="head">
           <span className="label eyebrow">What we do</span>
-          <h2>Stonework and landscaping services</h2>
+          <h2>Our services</h2>
           <p className="body-lg">
-            Some of the work we cover. If your job isn't listed, ask anyway: there's a good chance we can help.
+            If your project isn't listed, please get in touch. We're happy to discuss your requirements.
           </p>
         </div>
         {serviceGroups.map((g) => (
@@ -24,7 +24,7 @@ export default function Services() {
                   <ServiceIcon id={s.id} />
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
-                  <a className="link" href="#contact">Ask about this <span aria-hidden="true">→</span></a>
+                  <a className="link" href="#contact">Enquire <span aria-hidden="true">→</span></a>
                 </article>
               ))}
             </div>
