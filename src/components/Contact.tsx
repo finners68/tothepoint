@@ -43,9 +43,11 @@ export function composeMessage(f: QuoteForm): { body: string; href: string } {
   return { body, href: `mailto:${to}?subject=${subject}&body=${encodeURIComponent(body)}` };
 }
 
-/** Sends the enquiry through Web3Forms, which emails it to the business. Resolves true when accepted. */
-async function sendEnquiry(f: QuoteForm, botcheck: boolean): Promise<boolean> {
-  if (!business.web3formsKey) return false;
+type SendResult = { ok: true } | { ok: false; reason: string };
+
+/** Sends the enquiry through Web3Forms, which emails it to the business. */
+async function sendEnquiry(f: QuoteForm): Promise<SendResult> {
+  if (!business.web3formsKey) return { ok: false, reason: 'No form key set' };
   const res = await fetch('https://api.web3forms.com/submit', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -54,7 +56,6 @@ async function sendEnquiry(f: QuoteForm, botcheck: boolean): Promise<boolean> {
       subject: `New quote enquiry: ${f.type}${f.where ? ` (${f.where})` : ''}`,
       from_name: 'To The Point website',
       ...(f.email.trim() ? { replyto: f.email.trim() } : {}),
-      botcheck,
       Name: f.name.trim(),
       Phone: f.phone.trim() || 'Not given',
       Email: f.email.trim() || 'Not given',
@@ -63,14 +64,16 @@ async function sendEnquiry(f: QuoteForm, botcheck: boolean): Promise<boolean> {
       Message: f.message.trim() || 'No details given',
     }),
   });
-  const data: { success?: boolean } = await res.json().catch(() => ({}));
-  return res.ok && data.success === true;
+  const data: { success?: boolean; message?: string } = await res.json().catch(() => ({}));
+  if (res.ok && data.success === true) return { ok: true };
+  return { ok: false, reason: `${res.status}${data.message ? `: ${data.message}` : ''}` };
 }
 
 export default function Contact() {
   const [form, setForm] = useState<QuoteForm>(empty);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>('idle');
+  const [reason, setReason] = useState('');
   const [bot, setBot] = useState(false);
   const [copied, setCopied] = useState<'idle' | 'done' | 'failed'>('idle');
 
@@ -90,10 +93,18 @@ export default function Contact() {
       document.getElementById(`f-${first}`)?.focus();
       return;
     }
+    // A ticked spam trap means a bot: show success, send nothing.
+    if (bot) {
+      setStatus('sent');
+      return;
+    }
     setStatus('sending');
     try {
-      setStatus((await sendEnquiry(form, bot)) ? 'sent' : 'failed');
-    } catch {
+      const r = await sendEnquiry(form);
+      setReason(r.ok ? '' : r.reason);
+      setStatus(r.ok ? 'sent' : 'failed');
+    } catch (err) {
+      setReason(err instanceof Error ? `Could not connect (${err.message})` : 'Could not connect');
       setStatus('failed');
     }
   };
@@ -183,6 +194,7 @@ export default function Contact() {
                   email it to {business.email} instead. Your details are below, ready to copy.
                 </p>
                 <pre>{fallback.body}</pre>
+                {reason && <p className="why">Error details: {reason}</p>}
                 <div className="row">
                   {business.email && <a className="btn primary" href={fallback.href}>Open in email</a>}
                   <button className="link" type="button" onClick={copy}>

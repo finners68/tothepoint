@@ -216,3 +216,4 @@ footer .two { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(
 .btn:disabled { opacity: .7; cursor: progress; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .contact .form p { color: var(--ink); }
+.why { font-size: 13px; line-height: 18px; opacity: .8; }
